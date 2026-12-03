@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Johdanto automaatioon – tehtäväpaketti</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#5d6672;--line:#d9dde3;--accent:#1f6feb;--ok:#1a7f37;--okbg:#e6f4ea;--bad:#c62828;--badbg:#fdecea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--text:#e8eaed;--muted:#9aa4b0;--line:#323943;--accent:#5b9dff;--ok:#5fd37d;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171b;--card:#1d2127;--text:#e8eaed;--muted:#9aa4b0;--line:#323943;--accent:#5b9dff;--ok:#5fd37d;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 4px}p{margin:0 0 10px}.m{color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--accent)}input[type=radio]{width:auto}
+.rad{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:6px 0}.rad input{margin-top:5px}
+button{font:inherit;cursor:pointer}.p{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600}.p:disabled{opacity:.4;cursor:default}
+.s{background:transparent;color:var(--text);border:1.5px solid var(--line);border-radius:10px;padding:11px 18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.g{grid-template-columns:1fr}}
+canvas{width:100%;height:220px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:block;margin:10px 0}
+.row{border-top:1px solid var(--line);padding:10px 0}.ok{color:var(--ok)}.no{color:var(--bad)}
+.res{background:var(--bg);border-radius:10px;padding:12px;margin:8px 0}
+.tag{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body><main>
+<div class="card"><h1>Johdanto automaatioon</h1>
+<p class="m">14.12.26 · Automaatio ja sen vaikutukset · Käsitteitä</p>
+<p class="m">Tehtäväpaketti, jossa jokaisella opiskelijalla on omat tilanteet, omat lukuarvot ja omat havainnot. Vastauksia ei löydy hausta, eikä kysymyksiä voi sellaisenaan kopioida tekoälylle.</p>
+<p class="m">Tehtäväkoodisi: <span class="tag" id="code"></span> (kirjataan tuloksen mukana). Kolme tehtävää, yhteensä 9 pistettä. Lähetä vastaukset vasta, kun kaikki kolme on tehty.</p></div>
+
+<div class="card"><label for="nm" style="margin-top:0">Koko nimesi (tulostuu palautettavaan yhteenvetoon)</label><input id="nm" type="text" maxlength="60" autocomplete="name"></div>
+
+<div class="card"><h2>Tehtävä A: käsitteet tilanteissa (3 p)</h2>
+<p class="m">Lue kolme järjestelmäkuvausta ja vastaa kysymyksiin. Kuvaukset ja arvot ovat sinulle arvottuja.</p><div id="aBox"></div></div>
+
+<div class="card"><h2>Tehtävä B: automaation vaikutukset laskelmana (3 p)</h2>
+<p class="m" id="bInfo"></p>
+<label id="bq1"></label><input id="b1" type="number" step="any" inputmode="decimal">
+<label id="bq2"></label><input id="b2" type="number" step="any" inputmode="decimal">
+<label id="bq3"></label><input id="b3" type="number" step="any" inputmode="decimal">
+<p class="m" style="margin-top:10px">Tuottavuus ja laatu: hyvien tuotteiden määrä = tuotanto × (1 − virheprosentti). Vastaa prosentit ja euromäärät yhden desimaalin tarkkuudella tai kokonaislukuna.</p></div>
+
+<div class="card"><h2>Tehtävä C: oma ympäristösi (3 p)</h2>
+<p class="m">Valitse kolme eri automaattista laitetta tai järjestelmää, jonka voit itse havaita lähiympäristössäsi (koti, koulu, kulkuneuvo, kauppa). Luokittele jokainen. Pisteytys tarkistaa luokittelun johdonmukaisuuden: suljetussa säädössä mitataan juuri sitä suuretta, jota ohjataan; avoimessa ohjauksessa ei.</p>
+<div id="cRows"></div>
+<label>Perustele yhdellä omalla havainnolla (vähintään 60 merkkiä), mistä tunnistit yhden kolmesta laitteesta suljetuksi tai avoimeksi:</label>
+<textarea id="cj" rows="3"></textarea>
+<label>Mikä on automaation vaikutus ihmisiin yhdessä näistä? Kerro yksi hyöty ja yksi haitta tai riski (vähintään 60 merkkiä):</label>
+<textarea id="ce" rows="3"></textarea><p class="m">Opettaja lukee nämä kaksi perustelua; ne eivät vaikuta automaattisiin pisteisiin.</p></div>
+
+<div class="card"><button class="p" id="send">Lähetä vastaukset</button> <span class="m" id="sendInfo"></span><div id="out"></div></div>
+</main>
+<script>
+const MASTERY=70; // läpäisyraja %, sama arvo imsmanifest.xml:ssä
+// ---- SCORM 1.2 ----
+const SC=(()=>{let api=null,on=false,done=false;const t0=Date.now();
+const find=w=>{let n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n++<10)w=w.parent;return w&&w.API||null};
+try{api=find(window)||(window.opener?find(window.opener):null)}catch(e){}
+const p=(n,l)=>String(n).padStart(l,'0');
+const fmt=ms=>{const c=Math.floor(ms/10);return p(Math.floor(c/360000),4)+':'+p(Math.floor(c/6000)%60,2)+':'+p(Math.floor(c/100)%60,2)+'.'+p(c%100,2)};
+const set=(k,v)=>{if(on)try{api.LMSSetValue(k,String(v))}catch(e){}};
+const commit=()=>{if(on)try{api.LMSCommit('')}catch(e){}};
+return{init(){if(!api)return;try{const r=api.LMSInitialize('');on=(r===true||r==='true');if(on){const s=api.LMSGetValue('cmi.core.lesson_status');if(!s||s==='not attempted'||s==='unknown')set('cmi.core.lesson_status','incomplete');commit()}}catch(e){}},
+sid(){if(!on)return'';try{return api.LMSGetValue('cmi.core.student_id')||''}catch(e){return''}},
+report(pct,comment){set('cmi.core.score.min',0);set('cmi.core.score.max',100);set('cmi.core.score.raw',pct);set('cmi.core.lesson_status','completed');set('cmi.core.session_time',fmt(Date.now()-t0));set('cmi.comments',comment.slice(0,4000));commit()},
+finish(){if(done||!on)return;done=true;try{set('cmi.core.session_time',fmt(Date.now()-t0));api.LMSFinish('')}catch(e){}}}})();
+SC.init();addEventListener('pagehide',()=>SC.finish());addEventListener('beforeunload',()=>SC.finish());
+
+// ---- satunnaisuus: oma tehtäväkoodi jokaiselle ----
+const sid=SC.sid();
+const seedStr=sid?('id:'+sid):('r:'+Math.random().toString(36).slice(2,8));
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const seed=hash(seedStr);
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(seed),pick=a=>a[Math.floor(R()*a.length)],rnd=(lo,hi,st)=>lo+Math.floor(R()*((hi-lo)/st+1))*st;
+document.getElementById('code').textContent=seed.toString(16).toUpperCase().padStart(8,'0');
+const $=id=>document.getElementById(id),f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+
+// ---- Tehtävä A ----
+const SCN=[
+{t:v=>`Kasvihuoneen lämpötilaa pidetään tavoitearvossa ${v} °C. Lämpötila-anturi mittaa ilman lämpötilan, ohjausyksikkö vertaa sitä tavoitearvoon ja avaa tai sulkee ilmanvaihtoluukkua luukkumoottorilla.`,v:()=>pick([22,24,26,28]),p:{sensor:'Lämpötila-anturi',actuator:'Luukkumoottori',controller:'Ohjausyksikkö'},closed:1},
+{t:v=>`Säiliön pinnankorkeus pidetään arvossa ${v} cm. Pinta-anturi mittaa pinnan, ohjelmoitava logiikka (PLC) laskee ohjauksen ja käynnistää tai pysäyttää pumpun.`,v:()=>pick([80,100,120,150]),p:{sensor:'Pinta-anturi',actuator:'Pumppu',controller:'PLC'},closed:1},
+{t:v=>`Auton vakionopeudensäädin pitää vauhdin arvossa ${v} km/h. Nopeusanturi mittaa vauhdin, ohjausyksikkö laskee tarvittavan ohjauksen ja kaasuläpän moottori muuttaa kaasuläpän asentoa.`,v:()=>pick([80,90,100,110]),p:{sensor:'Nopeusanturi',actuator:'Kaasuläpän moottori',controller:'Ohjausyksikkö'},closed:1},
+{t:v=>`Sähköuunin lämpötilaksi on asetettu ${v} °C. Uunin lämpötila-anturi mittaa lämpötilan, ja termostaatti kytkee lämmitysvastuksen päälle tai pois.`,v:()=>pick([180,200,225]),p:{sensor:'Lämpötila-anturi',actuator:'Lämmitysvastus',controller:'Termostaatti'},closed:1},
+{t:v=>`Pihavalon ajastin kytkee valon päälle klo ${v[0]}.00 ja pois klo ${v[1]}.00 joka päivä riippumatta siitä, kuinka valoisaa ulkona on. Kytkennän tekee rele.`,v:()=>[pick([16,17,18]),pick([6,7,23])],p:{sensor:null,actuator:'Rele',controller:'Ajastin'},closed:0},
+{t:v=>`Puutarhan kastelujärjestelmä avaa venttiilin klo ${v[0]}.00 ja sulkee sen ${v[1]} minuutin kuluttua riippumatta siitä, onko maa kostea tai sataako. Ajan ohjaa kellokytkin, ja venttiilin avaa sähkömagneetti.`,v:()=>[pick([5,6]),pick([10,15,20])],p:{sensor:null,actuator:'Magneettiventtiili',controller:'Kellokytkin'},closed:0},
+{t:v=>`Risteyksen liikennevalot vaihtavat väriä kiinteällä ${v} sekunnin jaksolla liikennemäärästä riippumatta. Jaksoa ohjaa ohjauskaappi, ja värit näyttävät signaalilamput.`,v:()=>pick([60,75,90]),p:{sensor:null,actuator:'Signaalilamput',controller:'Ohjauskaappi'},closed:0}];
+const NOSENS='Järjestelmässä ei ole anturia';
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const RN={sensor:'anturi',actuator:'toimilaite',controller:'ohjain (ohjausyksikkö)'};
+const AQ=shuf(SCN).slice(0,3).map(s=>{const v=s.v(),kind=pick(['role','loop']);
+ if(kind==='loop')return{txt:s.t(v),q:'Onko kuvattu järjestelmä avoin ohjaus vai suljettu säätö?',opts:['Avoin ohjaus','Suljettu säätö'],ans:s.closed?'Suljettu säätö':'Avoin ohjaus',why:s.closed?'Suljetussa säädössä mitataan ohjattavaa suuretta ja tulos palautetaan ohjaukseen (takaisinkytkentä).':'Järjestelmä toimii ennalta asetetun ohjelman mukaan eikä mittaa lopputulosta, joten takaisinkytkentää ei ole.'};
+ const role=pick(['sensor','actuator','controller']),parts=Object.values(s.p).filter(Boolean),o=s.closed?parts:parts.concat([NOSENS]);
+ return{txt:s.t(v),q:`Mikä on järjestelmän ${RN[role]}?`,opts:shuf(o),ans:s.p[role]||NOSENS,why:s.p[role]?`${s.p[role]} toimii tässä roolissa: ${RN[role]}.`:'Järjestelmä ei mittaa mitään, vaan toimii ajastuksen mukaan, joten siinä ei ole anturia.'}});
+$('aBox').innerHTML=AQ.map((x,n)=>`<div class="row"><p><b>${n+1}.</b> ${x.txt}</p><p><b>${x.q}</b></p>${x.opts.map(o=>`<label class="rad"><input type="radio" name="a${n}" value="${o}"><span>${o}</span></label>`).join('')}</div>`).join('');
+
+// ---- Tehtävä B ----
+const w=rnd(10,24,2),pu=rnd(20,40,2),d1=rnd(4,10,1),mult=rnd(120,160,5),d2=rnd(1,3,1),fr=rnd(4,8,1),cw=rnd(40000,56000,2000);
+const U1=w*pu,U2=Math.round(U1*mult/100),G1=U1*(1-d1/100),G2=U2*(1-d2/100),ch=(G2/G1-1)*100,sav=fr*cw;
+const Inv=Math.round(sav*rnd(25,55,5)/10/1000)*1000,pay=Inv/sav;
+$('bInfo').innerHTML=`Tehtaan käsin toimivalla linjalla työskentelee <b>${w}</b> työntekijää, ja jokainen valmistaa <b>${pu}</b> tuotetta tunnissa. Virheprosentti on <b>${d1} %</b>. Linja automatisoidaan: tuotanto kasvaa tasolle <b>${U2}</b> tuotetta tunnissa, virheprosentti laskee arvoon <b>${d2} %</b> ja linjalta vapautuu <b>${fr}</b> työntekijää muihin tehtäviin. Yhden työntekijän vuosikustannus on <b>${cw.toLocaleString('fi')} €</b>, ja automaation investointi on <b>${Inv.toLocaleString('fi')} €</b>.`;
+$('bq1').textContent='1. Kuinka monta prosenttia hyvien tuotteiden määrä tunnissa muuttuu (+ kasvu, − lasku)?';
+$('bq2').textContent=`2. Kuinka suuri on vapautuvien ${fr} työntekijän vuosikustannus yhteensä (€)? Tämä on laskelman vuosisäästö.`;
+$('bq3').textContent='3. Kuinka monessa vuodessa investointi maksaa itsensä takaisin vuosisäästöllä (vuotta)?';
+
+// ---- Tehtävä C ----
+const MEAS=['Lämpötila','Valoisuus','Liike tai läsnäolo','Pinnankorkeus','Nopeus','Paine','Ei mittaa mitään'];
+const CTRL=['Lämpötila','Valaistus','Oven asento','Pinnankorkeus','Nopeus','Paine'];
+const PAIR={'Lämpötila':'Lämpötila','Valaistus':'Valoisuus','Pinnankorkeus':'Pinnankorkeus','Nopeus':'Nopeus','Paine':'Paine'};
+const WORK=['Toistuva työvaihe','Raskas fyysinen työ','Vaarallinen työ','Jatkuva valvonta tai mittaus','Ajastus tai aikataulutus'];
+const opts=a=>'<option value="">– valitse –</option>'+a.map(x=>`<option>${x}</option>`).join('');
+$('cRows').innerHTML=[1,2,3].map(n=>`<div class="row"><b>Laite ${n}</b><label>Laite tai järjestelmä ja missä havaitsit sen</label><input id="cn${n}" type="text" maxlength="80">
+<label>Millaista ihmisen työtä se korvaa tai helpottaa?</label><select id="cw${n}">${opts(WORK)}</select>
+<div class="g"><div><label>Mitattava suure</label><select id="cm${n}">${opts(MEAS)}</select></div><div><label>Ohjattava suure tai toiminto</label><select id="cc${n}">${opts(CTRL)}</select></div></div>
+<label>Rakenne</label><select id="cs${n}">${opts(['Avoin ohjaus','Suljettu säätö'])}</select></div>`).join('');
+
+// ---- Lähetys ----
+let sent=false;const mk=b=>b?'<span class="ok">✓</span>':'<span class="no">✗</span>';
+$('send').onclick=()=>{if(sent)return;
+const nm=$('nm').value.trim();if(nm.length<3){alert('Kirjoita koko nimesi sivun alkuun.');return}
+const pa=AQ.map((x,n)=>(document.querySelector(`input[name=a${n}]:checked`)||{}).value);
+const nums=['b1','b2','b3'].map(i=>parseFloat($(i).value.replace(',','.')));
+const rows=[1,2,3].map(n=>({name:$('cn'+n).value.trim(),w:$('cw'+n).value,m:$('cm'+n).value,c:$('cc'+n).value,s:$('cs'+n).value}));
+const j1=$('cj').value.trim(),j2=$('ce').value.trim();
+if(pa.some(x=>!x)){alert('Vastaa kaikkiin tehtävän A kysymyksiin.');return}
+if(nums.some(isNaN)){alert('Vastaa kaikkiin tehtävän B kysymyksiin.');return}
+if(rows.some(r=>r.name.length<3||!r.w||!r.m||!r.c||!r.s)||j1.length<60||j2.length<60||new Set(rows.map(r=>r.name.toLowerCase())).size<3){alert('Täytä tehtävä C kokonaan: kolme eri laitetta, kaikki valinnat ja molemmat perustelut (väh. 60 merkkiä).');return}
+const ra=AQ.map((x,n)=>pa[n]===x.ans),a=ra.filter(Boolean).length;
+const rb=[Math.abs(nums[0]-ch)<=1,Math.abs(nums[1]-sav)<=.01*sav,Math.abs(nums[2]-pay)<=.1],b=rb.filter(Boolean).length;
+const rc=rows.map(r=>(r.s==='Suljettu säätö')===(PAIR[r.c]===r.m)),c=rc.filter(Boolean).length;
+sent=true;$('send').disabled=true;document.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
+const tot=a+b+c,pct=Math.round(tot/9*100);
+SC.report(pct,`nimi=${nm}|koodi=${seedStr}|A=${a}|B=${b}|C=${c}|${rows.map(r=>`${r.name}: ${r.w}; mittaa ${r.m}; ohjaa ${r.c}; ${r.s}`).join(' / ')}|perustelu: ${j1}|vaikutus: ${j2}`);
+$('out').innerHTML=`<div class="res"><b style="font-size:1.4rem">${tot} / 9 p (${pct} %)</b> – ${pct>=MASTERY?'läpäisty':'ei läpäisty'} (raja ${MASTERY} %)</div>
+<div class="row"><b>A</b> ${a}/3: ${ra.map(mk).join(' ')}${AQ.map((x,n)=>`<br><span class="m">${n+1}. Oikea vastaus: ${x.ans}. ${x.why}</span>`).join('')}</div>
+<div class="row"><b>B</b> ${b}/3: ${rb.map(mk).join(' ')}<br><span class="m">Hyvät tuotteet: ${Math.round(G1)} → ${Math.round(G2)} tuotetta/h (${ch>=0?'+':''}${ch.toFixed(1).replace('.',',')} %). Vuosisäästö: ${sav.toLocaleString('fi')} €. Takaisinmaksuaika: ${pay.toFixed(1).replace('.',',')} vuotta.</span></div>
+<div class="row"><b>C</b> ${c}/3: ${rc.map(mk).join(' ')}<br><span class="m">Suljettu säätö vaatii, että mitataan sitä suuretta jota ohjataan (termostaatti). Jos mittaus on eri suure kuin ohjattava (liikeanturi avaa oven) tai mittausta ei ole (ajastin), kyseessä on avoin ohjaus.</span></div>`;
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const bd='border:1px solid #bbb;padding:4px 10px';
+const cell=ok=>`<td style="${bd};text-align:center;background:${ok?'#d9f2e0':'#fbd9d6'};color:${ok?'#14632b':'#a31515'};font-weight:bold">${ok?'✓':'✗'}</td>`;
+const orow=(l,arr,p)=>`<tr><td style="${bd};font-weight:bold">${l}</td>${arr.map(cell).join('')}<td style="${bd};text-align:center">${p}/3</td></tr>`;
+const ok2=o=>o?'<b style="color:#14632b">✓ oikein</b>':'<b style="color:#a31515">✗ väärin</b>';
+const fm=x=>String(Math.round(x*10)/10).replace('.',',');
+const sumHtml=`<div id="sumv" style="background:#fff;color:#111;padding:14px;border:1px solid #ccc;border-radius:8px;font:14px/1.45 system-ui,Arial,sans-serif;margin-top:8px">
+<div style="font-size:16px;font-weight:bold">Johdanto automaatioon – tehtäväpaketti (14.12.26)</div>
+<p style="margin:6px 0"><b>Nimi:</b> ${esc(nm)}<br><b>Tehtäväkoodi:</b> ${esc(seedStr)}<br><b>Yhteensä:</b> ${tot} / 9 p (${pct} %)</p>
+<table style="border-collapse:collapse;margin:8px 0"><tr><th style="${bd};background:#eee;text-align:left">Tehtävä</th><th style="${bd};background:#eee">1</th><th style="${bd};background:#eee">2</th><th style="${bd};background:#eee">3</th><th style="${bd};background:#eee">Pisteet</th></tr>
+${orow('A käsitteet',ra,a)}${orow('B laskelma',rb,b)}${orow('C oma ympäristö',rc,c)}</table>
+<div style="font-size:12px;color:#555">✓ = oikein / johdonmukainen, ✗ = väärin / ristiriita</div>
+<h3 style="margin:14px 0 4px;font-size:15px">Tehtävä A</h3>
+${AQ.map((x,n)=>`<p style="margin:6px 0"><b>A${n+1}.</b> ${esc(x.txt)}<br><i>${esc(x.q)}</i><br>Opiskelijan vastaus: ${esc(pa[n])} – ${ok2(ra[n])}${ra[n]?'':`<br>Oikea vastaus: ${esc(x.ans)}`}</p>`).join('')}
+<h3 style="margin:14px 0 4px;font-size:15px">Tehtävä B</h3>
+<p style="margin:6px 0;color:#444">Tilanne: ${w} työntekijää, ${pu} tuotetta/h/hlö, virheet ${d1} % → ${U2} tuotetta/h ja virheet ${d2} %, vapautuu ${fr} hlöä, ${cw.toLocaleString('fi')} €/hlö/v, investointi ${Inv.toLocaleString('fi')} €</p>
+<p style="margin:6px 0"><b>B1.</b> Hyvien tuotteiden muutos %: ${esc(nums[0])} – ${ok2(rb[0])}${rb[0]?'':` (oikea ${fm(ch)} %)`}<br>
+<b>B2.</b> Vuosisäästö €: ${esc(nums[1])} – ${ok2(rb[1])}${rb[1]?'':` (oikea ${sav.toLocaleString('fi')} €)`}<br>
+<b>B3.</b> Takaisinmaksuaika vuotta: ${esc(nums[2])} – ${ok2(rb[2])}${rb[2]?'':` (oikea ${fm(pay)} v)`}</p>
+<h3 style="margin:14px 0 4px;font-size:15px">Tehtävä C</h3>
+${rows.map((r,n)=>`<p style="margin:6px 0"><b>C${n+1}.</b> ${esc(r.name)}<br>Korvaa/helpottaa: ${esc(r.w)} · mittaa: ${esc(r.m)} · ohjaa: ${esc(r.c)} · ${esc(r.s)}<br>${rc[n]?'<b style="color:#14632b">✓ johdonmukainen</b>':'<b style="color:#a31515">✗ ristiriita</b> (suljettu säätö vaatii, että mitattu suure on sama kuin ohjattu suure)'}</p>`).join('')}
+<p style="margin:8px 0"><b>Perustelu (avoin tai suljettu):</b><br>${esc(j1)}</p>
+<p style="margin:8px 0"><b>Vaikutus ihmisiin (hyöty ja haitta):</b><br>${esc(j2)}</p>
+<div style="font-size:12px;color:#555;border-top:1px solid #ddd;padding-top:6px;margin-top:8px">Perustelut (C) arvioidaan opettajan toimesta. Automaattiset pisteet: A, B ja C-luokittelu.</div></div>`;
+$('out').innerHTML+=`<div class="row"><b>Palauta yhteenveto opettajalle</b><p class="m">Opettaja ei näe avoimia vastauksiasi oppimisalustan SCORM-raportissa. Kopioi alla oleva yhteenveto ja liitä se kurssin Tehtävään (palautus).</p><p><button class="s" id="cp">Kopioi yhteenveto</button> <span class="m" id="cpi"></span></p>${sumHtml}</div>`;
+$('cp').onclick=()=>{const el=$('sumv'),r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+$('cpi').textContent=ok?'Kopioitu. Liitä se itslearningin Tehtävään (Ctrl+V).':'Yhteenveto on valittuna: paina Ctrl+C ja liitä se itslearningin Tehtävään.'};
+$('sendInfo').textContent='Vastaukset lähetetty. Kopioi yhteenveto alta ja palauta se itslearningin Tehtävään.'};
+</script></body></html>
